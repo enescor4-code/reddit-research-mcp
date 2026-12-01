@@ -160,31 +160,61 @@ function copyFiles(dryRun) {
   return dest;
 }
 
+// Claude Code keeps user settings in ~/.claude/ and user-scope MCP servers in ~/.claude.json
+// (both under $CLAUDE_CONFIG_DIR when that is set).
+const claudeDir = () => process.env.CLAUDE_CONFIG_DIR || join(home(), '.claude');
+const claudeJson = () => join(process.env.CLAUDE_CONFIG_DIR || home(), '.claude.json');
+const claudeCli = () => !process.env.REDDIT_MCP_NO_CLAUDE_CLI && run('claude', ['--version']).ok;
+
+function copySkillForClaudeCode() {
+  const skillDir = join(claudeDir(), 'skills', NAME);
+  mkdirSync(skillDir, { recursive: true });
+  copyFileSync(join(installDir(), 'skills', NAME, 'SKILL.md'), join(skillDir, 'SKILL.md'));
+  return skillDir;
+}
+
+/** No `claude` command (e.g. only the desktop app is installed): write the config files directly. */
+function installClaudeCodeByFile(opts, report, why) {
+  const file = claudeJson();
+  let cfg;
+  try {
+    cfg = readJson(file);
+  } catch (e) {
+    return report.push(['claude-code', 'FAILED', `could not parse ${file} (${e.message})`]);
+  }
+  if (opts.dryRun) return report.push(['claude-code', 'would install', `MCP server in ${file} + skill in ${join(claudeDir(), 'skills', NAME)}`]);
+  cfg.mcpServers = { ...(cfg.mcpServers ?? {}), [NAME]: { type: 'stdio', command: process.execPath, args: [serverPath()], env: {} } };
+  writeJson(file, cfg, false);
+  const skillDir = copySkillForClaudeCode();
+  report.push(['claude-code', 'installed', `MCP server in ${file} + skill in ${skillDir}${why ? ` (${why})` : ''} (restart Claude Code / start a new session)`]);
+}
+
 function installClaudeCode(opts, report) {
   if (!wanted(opts, 'claude-code')) return;
-  const probe = run('claude', ['--version']);
-  if (!probe.ok) {
-    if (explicit(opts, 'claude-code')) report.push(['claude-code', 'skipped', '`claude` command not found']);
+  const cli = claudeCli();
+  const present = cli || existsSync(claudeDir()) || existsSync(claudeJson());
+  if (!present) {
+    if (explicit(opts, 'claude-code')) installClaudeCodeByFile(opts, report, 'Claude Code not detected; configured anyway');
     return;
   }
+  if (!cli) return installClaudeCodeByFile(opts, report, '`claude` command not on PATH, so the config files were edited directly');
   if (opts.dryRun) return report.push(['claude-code', 'would install', 'plugin (MCP + skill) from GitHub']);
   // Preferred: the plugin (MCP + skill, updatable with `claude plugin update`).
   const add = run('claude', ['plugin', 'marketplace', 'add', REPO]);
   const inst = run('claude', ['plugin', 'install', `${NAME}@${NAME}`, '--scope', 'user']);
   if (inst.ok || /already installed/i.test(inst.out)) {
-    return report.push(['claude-code', 'installed', 'plugin with MCP server + skill (restart Claude Code)']);
+    return report.push(['claude-code', 'installed', 'plugin with MCP server + skill (restart Claude Code / start a new session)']);
   }
-  // Fallback: plain MCP server + skill folder.
+  const why = `plugin install failed: ${(add.ok ? inst.out : add.out).split('\n').pop()}`;
+  // Fallback 1: `claude mcp add` + skill folder.
   run('claude', ['mcp', 'remove', NAME, '--scope', 'user']);
   const mcp = run('claude', ['mcp', 'add', '--scope', 'user', NAME, '--', process.execPath, serverPath()]);
-  const skillDir = join(home(), '.claude', 'skills', NAME);
-  mkdirSync(skillDir, { recursive: true });
-  copyFileSync(join(installDir(), 'skills', NAME, 'SKILL.md'), join(skillDir, 'SKILL.md'));
-  report.push([
-    'claude-code',
-    mcp.ok ? 'installed' : 'FAILED',
-    mcp.ok ? `MCP server + skill in ${skillDir} (plugin install failed: ${(add.ok ? inst.out : add.out).split('\n').pop()})` : mcp.out.split('\n').pop(),
-  ]);
+  if (mcp.ok) {
+    const skillDir = copySkillForClaudeCode();
+    return report.push(['claude-code', 'installed', `MCP server + skill in ${skillDir} (${why})`]);
+  }
+  // Fallback 2: edit the config files directly.
+  installClaudeCodeByFile(opts, report, why);
 }
 
 function installJsonClients(opts, report) {
@@ -246,13 +276,30 @@ export async function install(argv = []) {
 export async function uninstall(argv = []) {
   const opts = parseArgs(argv);
   const report = [];
-  if (wanted(opts, 'claude-code') && run('claude', ['--version']).ok) {
-    const p = run('claude', ['plugin', 'uninstall', `${NAME}@${NAME}`, '--scope', 'user']);
-    run('claude', ['plugin', 'marketplace', 'remove', NAME]);
-    const m = run('claude', ['mcp', 'remove', NAME, '--scope', 'user']);
-    const skillDir = join(home(), '.claude', 'skills', NAME);
-    if (existsSync(join(skillDir, 'SKILL.md'))) rmSync(skillDir, { recursive: true, force: true });
-    report.push(['claude-code', p.ok || m.ok ? 'removed' : 'nothing to remove', '']);
+  if (wanted(opts, 'claude-code')) {
+    let removed = false;
+    if (claudeCli()) {
+      const p = run('claude', ['plugin', 'uninstall', `${NAME}@${NAME}`, '--scope', 'user']);
+      run('claude', ['plugin', 'marketplace', 'remove', NAME]);
+      const m = run('claude', ['mcp', 'remove', NAME, '--scope', 'user']);
+      removed = p.ok || m.ok;
+    }
+    try {
+      const cfg = readJson(claudeJson());
+      if (cfg.mcpServers?.[NAME]) {
+        delete cfg.mcpServers[NAME];
+        writeJson(claudeJson(), cfg, false);
+        removed = true;
+      }
+    } catch {
+      report.push(['claude-code', 'skipped', `could not parse ${claudeJson()}`]);
+    }
+    const skillDir = join(claudeDir(), 'skills', NAME);
+    if (existsSync(join(skillDir, 'SKILL.md'))) {
+      rmSync(skillDir, { recursive: true, force: true });
+      removed = true;
+    }
+    if (removed) report.push(['claude-code', 'removed', '']);
   }
   for (const c of jsonClients()) {
     if (!wanted(opts, c.id) || !existsSync(c.file)) continue;

@@ -5,3 +5,4 @@ dist/
 .claude-plugin/
 llms-install.md
 *.bak-reddit-research
+build-skill-zip.mjs

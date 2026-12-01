@@ -8,6 +8,12 @@ Skill ise Claude'a araştırmayı nasıl yapacağını anlatır: hangi toplulukl
 
 [English README](README.md)
 
+> ### ⬇️ İndir ve kur
+> - **Claude Desktop, Chat sekmesi:** **[reddit-research.mcpb](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research.mcpb)** dosyasını indir, bir Chat sohbetine (ya da **Ayarlar → Extensions** ekranına) sürükle ve **Install** düğmesine bas. Sonra **[reddit-research-skill.zip](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research-skill.zip)** dosyasını indirip **Ayarlar → Yetenekler → Skills** bölümüne yükle.
+> - **Claude Code, Cursor ve diğer yapay zekâ araçları:** yapay zekâna şunu yaz: *"Bu MCP sunucusunu benim için kur: https://github.com/enescor4-code/reddit-research-mcp"*. Ya da `npx -y github:enescor4-code/reddit-research-mcp install` komutunu çalıştır.
+>
+> API anahtarı ya da Reddit hesabı gerekmez. Node.js 18+ sadece ikinci yol için gerekir.
+
 - **5 araç:** gönderi arama, subreddit akışı, yorumlarıyla tam başlık, subreddit bulma, subreddit bilgisi ve kuralları
 - **1 skill:** `reddit-research`; içerik fikri, fikir doğrulama, marka algısı ve kitle dili için hazır akışlar içerir
 - **Kurulduğu gibi çalışır:** Reddit hesabı ya da API anahtarı gerekmez
@@ -35,7 +41,7 @@ Komut bilgisayardaki yapay zekâ uygulamalarını bulur ve hepsini ayarlar:
 
 | Uygulama | Ne kurulur |
 |---|---|
-| **Claude Code** | MCP sunucusu **ve** skill, eklenti olarak |
+| **Claude Code** | MCP sunucusu **ve** skill, eklenti olarak (`claude` komutu yoksa, örneğin sadece masaüstü uygulaması kuruluysa, aynı ayarları doğrudan Claude Code'un ayar dosyalarına yazar) |
 | **Claude Desktop** (sohbet) | MCP sunucusu; skill ayrıca **Ayarlar → Yetenekler → Skills** bölümüne yüklenmeye hazır bir zip dosyası olarak oluşturulur |
 | **Cursor, Windsurf, VS Code, Gemini CLI, Codex CLI** | MCP sunucusu |
 

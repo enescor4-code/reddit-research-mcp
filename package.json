@@ -1,6 +1,6 @@
 {
   "name": "reddit-research-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read-only Reddit MCP server and research skill for Claude. No API key needed, zero dependencies.",
   "type": "module",
   "main": "server/index.mjs",
@@ -22,7 +22,9 @@
     "start": "node server/index.mjs",
     "check": "node server/index.mjs --check",
     "test": "node --test",
-    "build:mcpb": "npx -y @anthropic-ai/mcpb pack . dist/reddit-research.mcpb"
+    "build:mcpb": "npx -y @anthropic-ai/mcpb pack . dist/reddit-research.mcpb",
+    "build:skill": "node build-skill-zip.mjs",
+    "build": "node build-skill-zip.mjs && npx -y @anthropic-ai/mcpb pack . dist/reddit-research.mcpb"
   },
   "engines": {
     "node": ">=18.17"

@@ -56,3 +56,34 @@ test('install refuses unknown client names', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /Unknown client/);
 });
+
+test('Claude Code without the claude CLI: MCP server and skill are written to its config files', () => {
+  const home = mkdtempSync(join(tmpdir(), 'rr-cc-'));
+  try {
+    mkdirSync(join(home, '.claude'));
+    const cj = join(home, '.claude.json');
+    writeFileSync(cj, JSON.stringify({ numStartups: 7, mcpServers: { other: { command: 'x' } }, projects: { a: 1 } }));
+    const env = { ...process.env, HOME: home, USERPROFILE: home, APPDATA: join(home, 'AppData'), CLAUDE_CONFIG_DIR: '', REDDIT_MCP_NO_CLAUDE_CLI: '1', REDDIT_MCP_HOME: '' };
+    const run = (...args) => spawnSync(process.execPath, [entry, ...args], { env, encoding: 'utf8' });
+
+    const r = run('install');
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /claude-code: installed — MCP server in .*\.claude\.json/);
+    const cfg = JSON.parse(readFileSync(cj, 'utf8'));
+    assert.equal(cfg.numStartups, 7);
+    assert.deepEqual(cfg.projects, { a: 1 });
+    assert.deepEqual(cfg.mcpServers.other, { command: 'x' });
+    assert.equal(cfg.mcpServers['reddit-research'].type, 'stdio');
+    assert.deepEqual(cfg.mcpServers['reddit-research'].args, [join(home, '.reddit-research-mcp', 'server', 'index.mjs')]);
+    assert.ok(existsSync(join(home, '.claude', 'skills', 'reddit-research', 'SKILL.md')));
+
+    const u = run('uninstall');
+    assert.equal(u.status, 0, u.stderr);
+    const after = JSON.parse(readFileSync(cj, 'utf8'));
+    assert.equal(after.mcpServers['reddit-research'], undefined);
+    assert.deepEqual(after.mcpServers.other, { command: 'x' });
+    assert.ok(!existsSync(join(home, '.claude', 'skills', 'reddit-research')));
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});

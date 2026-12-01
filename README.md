@@ -6,6 +6,12 @@ Claude can't read Reddit on its own: Reddit blocks most automated, signed-out re
 
 [Türkçe README](README.tr.md)
 
+> ### ⬇️ Get it
+> - **Claude Desktop, Chat tab:** download **[reddit-research.mcpb](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research.mcpb)**, drag it into a Chat conversation (or **Settings → Extensions**) and click **Install**. Then download **[reddit-research-skill.zip](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research-skill.zip)** and upload it under **Settings → Capabilities → Skills**.
+> - **Claude Code, Cursor and other AI tools:** tell your AI *"Install this MCP server for me: https://github.com/enescor4-code/reddit-research-mcp"*, or run `npx -y github:enescor4-code/reddit-research-mcp install`.
+>
+> No API key or Reddit account is needed. Node.js 18+ is required for the second option only.
+
 - **5 tools:** search posts, list subreddit feeds, read full threads with comments, find subreddits, get subreddit info and rules
 - **1 skill:** `reddit-research`, a step-by-step research workflow with playbooks for content ideas, idea validation, sentiment and audience language
 - **Works out of the box:** no Reddit account, no API key
@@ -35,7 +41,7 @@ The command detects which AI apps you have and sets each one up:
 
 | App | What it sets up |
 |---|---|
-| **Claude Code** | plugin with the MCP server **and** the skill |
+| **Claude Code** | plugin with the MCP server **and** the skill (if the `claude` command isn't available, as with the desktop app alone, it writes the same setup straight into Claude Code's config files) |
 | **Claude Desktop** (chat) | the MCP server; it also writes the skill as a zip ready to upload in **Settings → Capabilities → Skills** |
 | **Cursor, Windsurf, VS Code, Gemini CLI, Codex CLI** | the MCP server |
 
@@ -52,7 +58,7 @@ To uninstall: `npx -y github:enescor4-code/reddit-research-mcp uninstall`
 /plugin install reddit-research@reddit-research
 ```
 
-**Claude Desktop extension (one click):** download [`reddit-research.mcpb`](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research.mcpb) and double-click it, or drag it into **Settings → Extensions**. You can leave the Reddit key fields empty.
+**Claude Desktop extension (one click):** download [`reddit-research.mcpb`](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research.mcpb) and drag it into a Chat conversation or **Settings → Extensions**. You can leave the Reddit key fields empty. The skill is [`reddit-research-skill.zip`](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research-skill.zip), which you upload under **Settings → Capabilities → Skills**.
 
 **Any MCP client, by hand:**
 ```json

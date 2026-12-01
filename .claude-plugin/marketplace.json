@@ -11,7 +11,7 @@
       "name": "reddit-research",
       "source": "./",
       "description": "Read-only Reddit MCP server + research skill (no API key needed): find subreddits, search posts, read threads, get sourced reports.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "research"
     }
   ]

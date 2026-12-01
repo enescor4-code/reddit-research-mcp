@@ -28,7 +28,7 @@ The installer detects which AI clients are installed and sets each one up:
 
 | Client | What the installer does |
 |---|---|
-| Claude Code | installs the plugin (MCP server + skill) with `claude plugin …`; if that fails, falls back to `claude mcp add` plus copying the skill into `~/.claude/skills/` |
+| Claude Code | installs the plugin (MCP server + skill) with `claude plugin …`; if that fails, or if the `claude` command is not on PATH (desktop app only), it writes the MCP server into `~/.claude.json` and copies the skill into `~/.claude/skills/` |
 | Claude Desktop (chat) | adds the server to `claude_desktop_config.json`, and writes `~/.reddit-research-mcp/reddit-research-skill.zip` for the skill |
 | Cursor, Windsurf, VS Code, Gemini CLI | adds the server to that client's MCP config file |
 | OpenAI Codex CLI | adds `[mcp_servers.reddit-research]` to `~/.codex/config.toml` |
