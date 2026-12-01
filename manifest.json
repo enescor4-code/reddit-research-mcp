@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "reddit-research",
   "display_name": "Reddit Research",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Read-only Reddit access for Claude: search posts, browse subreddits, read comment threads. No API key needed.",
   "long_description": "Search Reddit, list subreddit feeds, read full threads with comments, find communities and their rules. Works without any key through the free Arctic Shift Reddit archive; if you add your own Reddit API credentials it uses the official API instead. Read-only: it never posts, votes or messages.",
   "author": {

@@ -3,3 +3,4 @@ node_modules/
 .reddit-mcp.json
 .env
 .DS_Store
+!dist/reddit-research.mcpb

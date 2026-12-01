@@ -1,0 +1,7 @@
+test/
+dist/
+.git/
+.gitattributes
+.claude-plugin/
+llms-install.md
+*.bak-reddit-research

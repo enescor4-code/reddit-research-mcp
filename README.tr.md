@@ -13,38 +13,45 @@ Skill ise Claude'a araştırmayı nasıl yapacağını anlatır: hangi toplulukl
 - **Kurulduğu gibi çalışır:** Reddit hesabı ya da API anahtarı gerekmez
 - **Bağımlılık yok:** sadece Node.js 18+ gerekir, `npm install` yok
 - **Salt okunur:** paylaşım yapmaz, oy vermez, mesaj atmaz
+- **Tek komutla kurulum:** Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Gemini CLI ve Codex için. İstersen linki yapay zekâna vermen yeterli, o kurar.
 
-## 1. Kurulum
+## Kurulum
 
-### Claude Code (önerilen: MCP ve skill birlikte kurulur)
+### En kolayı: yapay zekâna kurdur
 
-```
-/plugin marketplace add enescor4-code/reddit-research-mcp
-/plugin install reddit-research@reddit-research
-```
+**Claude Code**'a, ya da komut çalıştırabilen başka bir yapay zekâ ajanına (Cursor, Windsurf, Codex, Gemini CLI…) şunu yapıştır:
 
-Claude Code'u yeniden başlat. Sonra şunu dene: *"r/NewTubers'ta bu ay insanlar en çok neyle uğraşıyor?"*
+> Bu MCP sunucusunu benim için kur: https://github.com/enescor4-code/reddit-research-mcp
 
-### Claude Desktop
+Ajan [`llms-install.md`](llms-install.md) dosyasındaki adımları izler, tek bir komut çalıştırır ve her şeyi kurar. API anahtarı ya da hesap gerekmez.
 
-1. Proje klasöründe şu komutu çalıştırarak `reddit-research.mcpb` dosyasını oluştur:
-   ```bash
-   npx @anthropic-ai/mcpb pack
-   ```
-2. Dosyaya çift tıkla, ya da **Ayarlar → Uzantılar** ekranına sürükle. Reddit anahtarı alanlarını boş bırakabilirsin.
-3. Skill'i eklemek için `skills/reddit-research` klasörünü zip'le ve **Ayarlar → Yetenekler → Skills** bölümünden yükle.
-
-### Diğer MCP istemcileri
-
-Gereken JSON ayarı için [İngilizce README](README.md#other-mcp-clients-cursor-windsurf-vs-code-)'ye bak.
-
-## 2. Çalıştığını kontrol et
+### Tek komutla
 
 ```bash
-node server/index.mjs --check
+npx -y github:enescor4-code/reddit-research-mcp install
 ```
 
-Komut kullanılan veri kaynağını, r/AskReddit'in en yeni 3 gönderisini ve `CHECK OK` yazısını gösterir.
+Komut bilgisayardaki yapay zekâ uygulamalarını bulur ve hepsini ayarlar:
+
+| Uygulama | Ne kurulur |
+|---|---|
+| **Claude Code** | MCP sunucusu **ve** skill, eklenti olarak |
+| **Claude Desktop** (sohbet) | MCP sunucusu; skill ayrıca **Ayarlar → Yetenekler → Skills** bölümüne yüklenmeye hazır bir zip dosyası olarak oluşturulur |
+| **Cursor, Windsurf, VS Code, Gemini CLI, Codex CLI** | MCP sunucusu |
+
+Tek gereken [Node.js 18+](https://nodejs.org). Komut, değiştirdiği her ayar dosyasının yedeğini alır. Kurulumdan sonra yapay zekâ uygulamanı yeniden başlat.
+
+Kaldırmak için: `npx -y github:enescor4-code/reddit-research-mcp uninstall`
+
+**Claude Desktop için tek tıkla kurulum:** [`reddit-research.mcpb`](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research.mcpb) dosyasını indir ve çift tıkla.
+
+### Çalıştığını kontrol et
+
+```bash
+node ~/.reddit-research-mcp/server/index.mjs --check
+```
+
+Her şey doğruysa çıktının sonunda `CHECK OK` yazar.
 
 ## Anahtarsız mod ile Reddit API modu farkı
 

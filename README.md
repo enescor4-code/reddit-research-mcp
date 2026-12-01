@@ -11,43 +11,50 @@ Claude can't read Reddit on its own: Reddit blocks most automated, signed-out re
 - **Works out of the box:** no Reddit account, no API key
 - **Zero dependencies:** plain Node.js 18+, no `npm install`
 - **Read-only:** it never posts, votes or sends messages
-- Works with **Claude Code** (as a plugin), **Claude Desktop** (as an `.mcpb` extension) and any other MCP client
+- **One-command install** for Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Gemini CLI and Codex. Or just give the link to your AI and it installs itself
 
 ---
 
-## 1. Install
+## Install
 
-### Claude Code (recommended: installs MCP + skill together)
+### Easiest: let your AI install it
 
+Paste this into **Claude Code**, or any AI agent that can run commands (Cursor, Windsurf, Codex, Gemini CLI…):
+
+> Install this MCP server for me: https://github.com/enescor4-code/reddit-research-mcp
+
+The agent follows [`llms-install.md`](llms-install.md), runs one command, and sets everything up. No API key or account is needed.
+
+### One command
+
+```bash
+npx -y github:enescor4-code/reddit-research-mcp install
+```
+
+The command detects which AI apps you have and sets each one up:
+
+| App | What it sets up |
+|---|---|
+| **Claude Code** | plugin with the MCP server **and** the skill |
+| **Claude Desktop** (chat) | the MCP server; it also writes the skill as a zip ready to upload in **Settings → Capabilities → Skills** |
+| **Cursor, Windsurf, VS Code, Gemini CLI, Codex CLI** | the MCP server |
+
+It needs only [Node.js 18+](https://nodejs.org). It backs up every config file it edits and never touches one it can't parse. Use `--dry-run` to preview the changes, or `--client cursor,vscode` to pick specific apps. Restart your AI app afterwards.
+
+To uninstall: `npx -y github:enescor4-code/reddit-research-mcp uninstall`
+
+<details>
+<summary>Other ways to install</summary>
+
+**Claude Code plugin commands** (inside Claude Code):
 ```
 /plugin marketplace add enescor4-code/reddit-research-mcp
 /plugin install reddit-research@reddit-research
 ```
 
-Restart Claude Code, then try *"What are people on r/NewTubers struggling with this month?"*
+**Claude Desktop extension (one click):** download [`reddit-research.mcpb`](https://github.com/enescor4-code/reddit-research-mcp/raw/main/dist/reddit-research.mcpb) and double-click it, or drag it into **Settings → Extensions**. You can leave the Reddit key fields empty.
 
-<details>
-<summary>Without the plugin system</summary>
-
-```bash
-git clone https://github.com/enescor4-code/reddit-research-mcp
-claude mcp add reddit-research --scope user -- node /absolute/path/to/reddit-research-mcp/server/index.mjs
-# skill:
-cp -r reddit-research-mcp/skills/reddit-research ~/.claude/skills/
-```
-</details>
-
-### Claude Desktop
-
-1. Build the extension (or download `reddit-research.mcpb` from Releases if one is published):
-   ```bash
-   npx @anthropic-ai/mcpb pack
-   ```
-2. Double-click `reddit-research.mcpb`, or drag it into **Settings → Extensions**. You can leave the Reddit key fields empty.
-3. Add the skill: zip the `skills/reddit-research` folder and upload it under **Settings → Capabilities → Skills**.
-
-### Other MCP clients (Cursor, Windsurf, VS Code, …)
-
+**Any MCP client, by hand:**
 ```json
 {
   "mcpServers": {
@@ -58,14 +65,16 @@ cp -r reddit-research-mcp/skills/reddit-research ~/.claude/skills/
   }
 }
 ```
+For the skill, copy `skills/reddit-research` into your client's skills folder (Claude Code: `~/.claude/skills/`).
+</details>
 
-## 2. Check that it works
+### Check that it works
 
 ```bash
-node server/index.mjs --check
+node ~/.reddit-research-mcp/server/index.mjs --check
 ```
 
-It prints the data source in use, the 3 newest posts on r/AskReddit and `CHECK OK`.
+It prints the data source in use, the 3 newest posts on r/AskReddit and `CHECK OK`. If you installed from a clone or the plugin, run `node server/index.mjs --check` inside the repository folder instead.
 
 ---
 
@@ -132,7 +141,8 @@ Example prompts:
 ## How it works
 
 ```
-server/index.mjs     MCP stdio server (JSON-RPC, ~100 lines), --check, --version
+server/index.mjs     MCP stdio server (JSON-RPC, ~100 lines), install/uninstall, --check, --version
+server/install.mjs   one-command installer for every supported AI client
 server/tools.mjs     tool schemas, backend selection, dispatch
 server/archive.mjs   no-key backend: Arctic Shift client, local ranking, search fallback
 server/official.mjs  Reddit API backend handlers
@@ -140,7 +150,8 @@ server/reddit.mjs    Reddit OAuth client (app-only), rate limits, retries; confi
 server/format.mjs    compact text output shared by both backends
 skills/reddit-research/SKILL.md
 .claude-plugin/      Claude Code plugin + marketplace
-manifest.json        Claude Desktop extension (.mcpb)
+manifest.json        Claude Desktop extension manifest (built into dist/reddit-research.mcpb)
+llms-install.md      step-by-step install guide that AI agents follow
 test/                offline tests (node --test)
 ```
 

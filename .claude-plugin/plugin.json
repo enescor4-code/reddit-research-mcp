@@ -1,6 +1,6 @@
 {
   "name": "reddit-research",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Read-only Reddit research for Claude, no API key needed: search posts, read subreddits and threads, plus a research skill that turns them into sourced reports.",
   "author": {
     "name": "enescor4"

@@ -4,6 +4,7 @@
 //   node server/index.mjs            run as an MCP server (stdin/stdout JSON-RPC)
 //   node server/index.mjs --check    test your Reddit credentials and exit
 //   node server/index.mjs --version  print the version
+//   node server/index.mjs install    set up every AI client found (also: npx -y github:enescor4-code/reddit-research-mcp install)
 
 import { createInterface } from 'node:readline';
 import { loadConfig, VERSION } from './reddit.mjs';
@@ -118,6 +119,23 @@ if (arg === '--version' || arg === '-v') {
     console.error(e);
     process.exit(1);
   });
+} else if (arg === 'install' || arg === 'uninstall') {
+  import('./install.mjs')
+    .then((m) => m[arg](process.argv.slice(3)))
+    .catch((e) => {
+      console.error(`\n${arg} failed: ${e.message}`);
+      process.exitCode = 1;
+    });
+} else if (arg === '--help' || arg === '-h' || arg === 'help') {
+  console.log(`reddit-research-mcp v${VERSION}
+
+  (no arguments)   run as an MCP server over stdio
+  install          set up the server (and skill) in every AI client found
+                   options: --client claude-code,claude-desktop,cursor,windsurf,vscode,gemini,codex
+                            --dry-run   show what would change
+  uninstall        remove it again
+  --check          test the data source and exit
+  --version        print the version`);
 } else {
   serve();
 }
