@@ -1,0 +1,90 @@
+{
+  "manifest_version": "0.2",
+  "name": "reddit-research",
+  "display_name": "Reddit Research",
+  "version": "0.1.1",
+  "description": "Read-only Reddit access for Claude: search posts, browse subreddits, read comment threads. No API key needed.",
+  "long_description": "Search Reddit, list subreddit feeds, read full threads with comments, find communities and their rules. Works without any key through the free Arctic Shift Reddit archive; if you add your own Reddit API credentials it uses the official API instead. Read-only: it never posts, votes or messages.",
+  "author": {
+    "name": "enescor4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/enescor4-code/reddit-research-mcp"
+  },
+  "homepage": "https://github.com/enescor4-code/reddit-research-mcp",
+  "license": "MIT",
+  "keywords": [
+    "reddit",
+    "research",
+    "social listening"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "REDDIT_CLIENT_ID": "${user_config.client_id}",
+        "REDDIT_CLIENT_SECRET": "${user_config.client_secret}",
+        "REDDIT_USERNAME": "${user_config.reddit_username}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_reddit",
+      "description": "Search Reddit posts, site-wide or in one subreddit"
+    },
+    {
+      "name": "get_subreddit_posts",
+      "description": "List hot, new, top, rising or controversial posts"
+    },
+    {
+      "name": "get_post_comments",
+      "description": "Read a post and its comment tree"
+    },
+    {
+      "name": "find_subreddits",
+      "description": "Find communities about a topic"
+    },
+    {
+      "name": "get_subreddit_info",
+      "description": "Subreddit details and rules"
+    }
+  ],
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "Reddit client ID",
+      "description": "Optional. Leave empty to use the free archive. From reddit.com/prefs/apps if you have an API app.",
+      "required": false
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Reddit client secret",
+      "description": "Optional. Your Reddit app secret (empty for an \"installed app\").",
+      "sensitive": true,
+      "required": false
+    },
+    "reddit_username": {
+      "type": "string",
+      "title": "Your Reddit username",
+      "description": "Optional. Goes into the User-Agent, as Reddit's API rules ask.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.17.0"
+    }
+  }
+}

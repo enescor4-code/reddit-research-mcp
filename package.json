@@ -1,0 +1,38 @@
+{
+  "name": "reddit-research-mcp",
+  "version": "0.1.1",
+  "description": "Read-only Reddit MCP server and research skill for Claude. No API key needed, zero dependencies.",
+  "type": "module",
+  "main": "server/index.mjs",
+  "bin": {
+    "reddit-research-mcp": "server/index.mjs"
+  },
+  "files": [
+    "server/",
+    "skills/",
+    ".claude-plugin/",
+    "manifest.json",
+    "config.example.json",
+    "README.md",
+    "README.tr.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server/index.mjs",
+    "check": "node server/index.mjs --check",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "reddit",
+    "claude",
+    "claude-code",
+    "skill",
+    "research"
+  ],
+  "license": "MIT"
+}

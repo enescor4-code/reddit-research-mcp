@@ -1,0 +1,5 @@
+node_modules/
+*.mcpb
+.reddit-mcp.json
+.env
+.DS_Store

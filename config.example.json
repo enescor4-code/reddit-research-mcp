@@ -1,0 +1,6 @@
+{
+  "client_id": "OPTIONAL_REDDIT_CLIENT_ID",
+  "client_secret": "OPTIONAL_REDDIT_CLIENT_SECRET",
+  "reddit_username": "your_reddit_username",
+  "backend": "auto"
+}

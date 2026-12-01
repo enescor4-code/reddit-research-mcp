@@ -1,0 +1,18 @@
+{
+  "name": "reddit-research",
+  "owner": {
+    "name": "enescor4"
+  },
+  "metadata": {
+    "description": "Reddit research tools for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "reddit-research",
+      "source": "./",
+      "description": "Read-only Reddit MCP server + research skill (no API key needed): find subreddits, search posts, read threads, get sourced reports.",
+      "version": "0.1.1",
+      "category": "research"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "reddit-research",
+  "version": "0.1.1",
+  "description": "Read-only Reddit research for Claude, no API key needed: search posts, read subreddits and threads, plus a research skill that turns them into sourced reports.",
+  "author": {
+    "name": "enescor4"
+  },
+  "homepage": "https://github.com/enescor4-code/reddit-research-mcp",
+  "repository": "https://github.com/enescor4-code/reddit-research-mcp",
+  "license": "MIT",
+  "keywords": [
+    "reddit",
+    "research",
+    "mcp",
+    "social-listening",
+    "content-ideas"
+  ],
+  "mcpServers": {
+    "reddit-research": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ]
+    }
+  }
+}
